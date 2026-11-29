@@ -147,9 +147,20 @@ npm run build
 - API: <https://smart-receipt-ai-backend.onrender.com> (health check:
   `/health`)
 
-Sample data only. There is no login, so anyone with the link can use it:
-please do not upload real receipts. On the free plan the first request can
-take a minute, and saved data may be lost when the service restarts.
+**Where the data is stored**
+
+- **On your own computer:** receipts are saved in `backend/data/`
+  (database) and `backend/uploads/` (files). They stay there until you
+  delete them. Back them up with `scripts/backup.py`.
+- **On the live demo:** receipts are saved on the demo server, separate
+  from any local copy. The free server deletes everything when it
+  restarts or wakes up after being idle, so uploads usually disappear
+  within hours.
+- **In both cases:** each file is also sent to OpenAI to be read.
+
+The demo has no login, so anyone with the link can see and delete what
+is there. Please upload sample receipts only, never real ones. The first
+request can take a minute while the server wakes up.
 
 ## Privacy and known limits
 
