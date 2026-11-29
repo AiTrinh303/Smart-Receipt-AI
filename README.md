@@ -7,10 +7,11 @@ for the year-end tax report.
 
 ## What it does
 
-I rent out two holiday apartments in Germany (Bergblick and Waldglück) and
-buy things for them all year. At tax time every receipt has to be found,
-sorted by apartment and added up. Typing them in by hand is slow and
-error-prone.
+I rent out two holiday apartments in Germany
+([Bergblick](https://fewo-jojo.de/amberg/) and
+[Waldglück](https://fewo-jojo.de/amwald/)) and buy things for them all
+year. At tax time every receipt has to be found, sorted by apartment and
+added up. Typing them in by hand is slow and error-prone.
 
 With this app I upload a photo or PDF, the AI reads the store, date, items
 and total, and I check the result next to the original. The app then adds
