@@ -1,9 +1,24 @@
 # Smart Receipt AI
 
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white) ![React](https://img.shields.io/badge/React-Vite-61DAFB?logo=react&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white) ![OpenAI](https://img.shields.io/badge/OpenAI-API-412991?logoColor=white) ![pytest + Jest](https://img.shields.io/badge/pytest%20%2B%20Jest-Tests-0A9EDC?logoColor=white) ![Render](https://img.shields.io/badge/Render-Demo-46E3B7?logo=render&logoColor=white)
+
 Keep, check and total the shopping receipts of two holiday apartments, ready
 for the year-end tax report.
 
 ![Upload page: choose an apartment, add receipts, see your latest uploads](docs/images/upload-page.png)
+
+## Contents
+
+- [What it does](#what-it-does)
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Run it locally](#run-it-locally)
+- [Tests](#tests)
+- [Where AI was used](#where-ai-was-used)
+- [Live demo](#live-demo)
+- [Privacy and known limits](#privacy-and-known-limits)
+- [Backups](#backups)
+- [Project structure](#project-structure)
 
 ## What it does
 
