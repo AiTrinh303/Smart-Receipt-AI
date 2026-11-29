@@ -177,6 +177,21 @@ request can take a minute while the server wakes up.
 
 ## Backups
 
+**Why:** Git only stores the code. Your receipts (the database in
+`backend/data/` and the files in `backend/uploads/`) are never pushed to
+GitHub, on purpose, because they contain personal data. If your computer
+breaks or is lost, the code can be cloned again, but the receipts and your
+corrections are gone unless you have a backup.
+
+- Back up after each session of uploading or reviewing receipts, and
+  before any bigger change.
+- Copy the backup off your computer, for example to a USB drive
+  (`--out /path/to/usb`). A backup on the same laptop does not help if the
+  laptop fails.
+- The backup ZIP is not encrypted. Keep it somewhere private.
+- Try a restore once into a test folder, so you know it works before you
+  need it.
+
 Run inside `backend/` with the venv active:
 
 ```bash
@@ -189,6 +204,15 @@ python scripts/restore.py ../backups/receipts-backup-<date>.zip --target DIR
 a separate folder, never over the live data. It refuses a folder that
 already has data unless you add `--force`, which moves the old data aside
 first.
+
+To use the restored data, stop the server, move the current
+`backend/data/receipts.db` and `backend/uploads/` aside, then copy
+`receipts.db` and the `uploads/` folder from the restore folder into
+`backend/data/` and `backend/uploads/`, and start the server again.
+Pointing `DATABASE_PATH` in `backend/.env` at the restored `receipts.db`
+is not enough on its own: the uploads folder has no setting and is always
+`backend/uploads/`, so without the files the receipts open without their
+originals.
 
 ## Project structure
 
@@ -210,6 +234,7 @@ Smart-Receipt-AI/
 │   ├── adr/             # architecture decisions
 │   ├── notes/           # detailed frontend and backend notes
 │   ├── images/          # screenshots
+│   ├── deploy.md        # deploying to Render
 │   └── design.md        # design rules
 └── CLAUDE.md            # rules for the coding agent
 ```
@@ -217,17 +242,3 @@ Smart-Receipt-AI/
 Dependencies point inward: `api` → `adapters` → `domain`. The `domain`
 layer never imports the others. The database (`backend/data/`), the
 uploads, `.env` files and backups are not in Git.
-
-## Deploy
-
-- **Backend** (Render Web Service): Root Directory `backend`, Build
-  `pip install -r requirements.txt`, Start
-  `uvicorn main:app --host 0.0.0.0 --port $PORT`. Environment variables:
-  `OPENAI_API_KEY` and `CORS_ORIGINS` (the frontend address, no trailing
-  slash).
-- **Frontend** (Render Static Site): Root Directory `frontend`, Build
-  `npm install && npm run build`, Publish `dist`. Environment variable:
-  `VITE_API_URL` (the backend address, no trailing slash). It is read at
-  build time, so redeploy after changing it.
-- The SQLite database (`DATABASE_PATH`) and `backend/uploads/` need
-  persistent storage if the data must survive a restart.
