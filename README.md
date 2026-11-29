@@ -41,11 +41,11 @@ not a multi-user product.
   apartments.
 - **Backups:** scripts to back up and restore the database and files.
 
-| History | Items |
+| **History** | **Yearly report** |
 | --- | --- |
-| ![History list with filters](docs/images/history.png) | ![Items: every purchased line, searchable](docs/images/items.png) |
-| **Yearly report** | **Upload** |
-| ![Yearly report with totals per apartment](docs/images/report.png) | ![Upload page: choose an apartment and add receipts](docs/images/upload-page.png) |
+| ![History list with filters](docs/images/history.png) | ![Yearly report with totals per apartment](docs/images/report.png) |
+| **Items**  | **Detail receipt** |
+| ![Items: every purchased line, searchable](docs/images/items.png) | ![Detail page: the detail of each receipt](docs/images/history-detail.png) |
 
 ## Tech stack
 
