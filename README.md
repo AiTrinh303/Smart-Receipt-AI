@@ -3,7 +3,7 @@
 Keep, check and total the shopping receipts of two holiday apartments, ready
 for the year-end tax report.
 
-![Upload page: choose an apartment, add receipts, see your latest uploads](docs/images/upload-page.png)
+![Receipt page: the original photo next to the data the AI read](docs/images/history-detail.png)
 
 ## What it does
 
@@ -41,9 +41,11 @@ not a multi-user product.
   apartments.
 - **Backups:** scripts to back up and restore the database and files.
 
-| History | Yearly report |
+| History | Items |
 | --- | --- |
-| ![History list with filters](docs/images/history.png) | ![Yearly report with totals per apartment](docs/images/report.png) |
+| ![History list with filters](docs/images/history.png) | ![Items: every purchased line, searchable](docs/images/items.png) |
+| **Yearly report** | **Upload** |
+| ![Yearly report with totals per apartment](docs/images/report.png) | ![Upload page: choose an apartment and add receipts](docs/images/upload-page.png) |
 
 ## Tech stack
 
